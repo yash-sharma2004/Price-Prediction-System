@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git and editor metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Python caches and build artifacts
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Jupyter notebooks and checkpoints (not needed at runtime)
+**/.ipynb_checkpoints/
+**/.virtual_documents/
+*.ipynb
+
+# Training/raw data folders & unused root artifacts (app reads exclusively from models/)
+car/
+data/
+laptop/
+src/
+preprocessor.pkl
+output.html
+README.md
+
+# Environment files, logs, and OS metadata
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Docker files themselves
+Dockerfile
+.dockerignore
