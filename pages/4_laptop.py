@@ -4,7 +4,7 @@ import numpy as np
 import streamlit as st 
 import joblib
 
-st.title("💻 Laptop Price Prediction")
+st.title("Laptop Price Prediction")
 st.write("Enter your laptop details:")
 
 @st.cache_data

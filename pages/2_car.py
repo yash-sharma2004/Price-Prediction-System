@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 
 
-st.title("🚗 Car Price Prediction")
+st.title("Car Price Prediction")
 st.write("Enter your car details:")
 
 @st.cache_data

@@ -2,7 +2,7 @@ import streamlit as st
 import joblib
 import pandas as pd
 
-st.title("🚲 Bike Price Prediction")
+st.title("Bike Price Prediction")
 st.write("Enter your bike details:")
 
 # Data cache ke saath load karein
