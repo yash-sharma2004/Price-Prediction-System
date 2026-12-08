@@ -12,13 +12,13 @@ def load_data():
 
 # Model aur preprocessor cache ke saath load karein (baar baar disk se na padhein)
 @st.cache_resource
-def load_model_and_preprocessor():
-    model = joblib.load("models/bike_model.pkl")
-    preprocessor = joblib.load("preprocessor.pkl")
-    return model, preprocessor
+def load_model():
+    model = joblib.load("models/bagging_pipeline.pkl")
+    # preprocessor = joblib.load("preprocessor.pkl")
+    return model
 
 df = load_data()
-model, preprocessor = load_model_and_preprocessor()
+model = load_model()
 
 # Step A: Brand select
 brand = st.selectbox(
@@ -76,10 +76,10 @@ if st.button("🔮 Predict Price"):
     }])
 
     # Step 1: Preprocess (transform)
-    input_transformed = preprocessor.transform(input_df)
+    # input_transformed = preprocessor.transform(input_df)
 
     # Step 2: Predict
-    prediction = model.predict(input_transformed)[0]
+    prediction = model.predict(input_df)[0]
 
     st.success(f"Estimated Bike Price: ₹{prediction:,.0f}")
   
