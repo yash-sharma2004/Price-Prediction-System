@@ -46,7 +46,7 @@ if car_power == 0 or "Electric" in available_fuels:
 elif len(available_fuels) > 0:
     fuel_type = st.selectbox("Fuel Type", available_fuels)
 else:
-    fuel_type = st.selectbox("Fuel Type", ["Petrol", "Diesel", "CNG", "LPG"])
+    fuel_type = st.selectbox("Fuel Type", ["Petrol", "Diesel", "Cng", "Lpg"])
 
 # --- seating capacity: accurate seats from clean dataset ---
 seat_options = sorted(model_df["Seats"].unique())
@@ -80,6 +80,8 @@ if st.button("predict price"):
         "is_ev": is_ev
     }])
 
-    prediction = ml_model.predict(input_df)
-
-    st.success(f"Estimated Car Price: ₹{prediction[0]:,.0f}")
+    try:
+        prediction = ml_model.predict(input_df)
+        st.success(f"Estimated Car Price: ₹{prediction[0]:,.0f}")
+    except Exception as exc:
+        st.error(f"Prediction failed: {exc}")

@@ -13,9 +13,7 @@ def load_data():
 # Model aur preprocessor cache ke saath load karein (baar baar disk se na padhein)
 @st.cache_resource
 def load_model():
-    model = joblib.load("models/bagging_pipeline.pkl")
-    # preprocessor = joblib.load("preprocessor.pkl")
-    return model
+    return joblib.load("models/bagging_pipeline.pkl")
 
 df = load_data()
 model = load_model()
@@ -75,11 +73,9 @@ if st.button("🔮 Predict Price"):
         "city": city
     }])
 
-    # Step 1: Preprocess (transform)
-    # input_transformed = preprocessor.transform(input_df)
-
-    # Step 2: Predict
-    prediction = model.predict(input_df)[0]
-
-    st.success(f"Estimated Bike Price: ₹{prediction:,.0f}")
+    try:
+        prediction = model.predict(input_df)[0]
+        st.success(f"Estimated Bike Price: ₹{prediction:,.0f}")
+    except Exception as exc:
+        st.error(f"Prediction failed: {exc}")
   

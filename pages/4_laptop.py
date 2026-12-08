@@ -11,6 +11,7 @@ st.write("Enter your laptop details:")
 def  load_data():
     return joblib.load("models/laptop_cleaned_data.pkl")
 
+@st.cache_resource
 def load_model():
     model = joblib.load("models/laptop_model.pkl")
     return model
@@ -26,14 +27,19 @@ company = st.selectbox(
 
 # type of laptop
 filtered_laptops_df = df[df['Company'] == company]
-type = st.selectbox('Type',filtered_laptops_df['TypeName'].unique())
+laptop_type = st.selectbox('Type', sorted(filtered_laptops_df['TypeName'].unique()))
 
 # Ram
-ram = st.selectbox('RAM(in GB)', df['Ram'].unique())
+ram = st.selectbox('RAM(in GB)', sorted(df['Ram'].unique()))
 
 # weight
 laptop_weight_options = sorted(filtered_laptops_df['Weight'].unique())
-weight = st.number_input('Weight of the Laptop', min_value=min(laptop_weight_options), max_value=max(laptop_weight_options))
+min_weight = float(min(laptop_weight_options))
+max_weight = float(max(laptop_weight_options))
+if min_weight == max_weight:
+    weight = st.number_input('Weight of the Laptop', value=min_weight, disabled=True)
+else:
+    weight = st.number_input('Weight of the Laptop', min_value=min_weight, max_value=max_weight)
 
 # Touchscreen
 touchscreen = st.selectbox('Touchscreen',['No','Yes'])
@@ -62,7 +68,7 @@ ssd = st.selectbox('SSD(in GB)',[0,8,128,256,512,1024])
 
 gpu_brand = st.selectbox(
     'GPU Brand',
-    ['None', 'Intel', 'AMD', 'Nvidia']
+    sorted(df['GPU brand'].unique())
 )
 
 laptop_os_options = sorted(filtered_laptops_df['OS'].unique())
@@ -97,7 +103,7 @@ if st.button('Predict Price'):
     ppi = ((X_res**2) + (Y_res**2))**0.5/screen_size
     input_df = pd.DataFrame([{
         "Company": company,
-        "TypeName": type,
+        "TypeName": laptop_type,
         "Ram": ram,
         "Weight": weight,
         "TouchScreen": touchscreen,
@@ -112,5 +118,9 @@ if st.button('Predict Price'):
         "OS": os
     }])
 
-    st.title("The predicted price of this configuration is   " + str(int(np.exp(ml_model.predict(input_df)[0]))))
+    try:
+        predicted_price = int(np.exp(ml_model.predict(input_df)[0]))
+        st.success(f"Estimated Laptop Price: ₹{predicted_price:,}")
+    except Exception as exc:
+        st.error(f"Prediction failed: {exc}")
          
