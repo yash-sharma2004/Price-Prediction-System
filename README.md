@@ -202,8 +202,13 @@ The Streamlit app, prediction pages, saved model artifacts, notebooks, screensho
 
 ---
 
-## Author
+Author
+Yash Pandit
 
-**Yash pandit **
-B.Tech, Data Science
-university = AKTU 
+Final-Year B.Tech Student (computer science engineering)
+
+GitHub: yash-sharma2004
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
