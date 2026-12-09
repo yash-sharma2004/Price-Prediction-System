@@ -1,11 +1,12 @@
-# Use a lightweight official Python 3.14 image compatible with .python-version and uv.lock
+# Use a lightweight official Python 3.14 image compatible with .python-version
 FROM python:3.14-slim
 
-# Set environment variables for clean Python execution, uv behavior, and venv PATH
+# Set environment variables for clean Python execution and venv PATH
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    VIRTUAL_ENV="/app/.venv" \
     PATH="/app/.venv/bin:$PATH"
 
 # Set the working directory inside the container so relative paths (models/, pages/) work
@@ -16,7 +17,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy the uv binary from the official Astral image
+# Copy the uv binary from the official Astral image for fast dependency installation
 COPY --from=ghcr.io/astral-sh/uv:0.12.7 /uv /uvx /bin/
 
 # Create a non-root user and group with a writable home directory for Streamlit
@@ -27,11 +28,12 @@ RUN groupadd --system appgroup \
 # Switch to non-root user
 USER appuser
 
-# Copy dependency configuration first for efficient Docker layer caching
-COPY --chown=appuser:appgroup pyproject.toml uv.lock .python-version ./
+# Copy requirements.txt first for efficient Docker layer caching
+COPY --chown=appuser:appgroup requirements.txt ./
 
-# Install locked project dependencies into /app/.venv without building the package itself
-RUN uv sync --frozen --no-install-project --no-dev --no-cache
+# Create virtualenv and install dependencies from requirements.txt
+RUN uv venv /app/.venv \
+    && uv pip install --no-cache -r requirements.txt
 
 # Copy the actual Streamlit entry file, multipage scripts, and saved models/data
 COPY --chown=appuser:appgroup Homepage.py ./
