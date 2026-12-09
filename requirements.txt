@@ -1,4 +1,4 @@
-category-encoders>=2.10.0
+category-encoders==2.10.0
 joblib>=1.6.0
 numpy>=1.26.0
 pandas>=2.2.0
